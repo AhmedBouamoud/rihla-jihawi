@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rihla-jihawi-gold-v20';
+const CACHE_NAME = 'rihla-jihawi-gold-v21';
 const APP_SHELL = [
   './',
   './index.html',
