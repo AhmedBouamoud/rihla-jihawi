@@ -1,7 +1,9 @@
-const CACHE_NAME = 'rihla-jihawi-gold-v21';
+const CACHE_NAME = 'rihla-jihawi-gold-v22';
 const APP_SHELL = [
   './',
   './index.html',
+  './taqwim/',
+  './taqwim/index.html',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -25,7 +27,7 @@ self.addEventListener('fetch', event => {
   // لا نعترض طلبات POST (نماذج Netlify)
   if (req.method !== 'GET') return;
   if (req.mode === 'navigate') {
-    event.respondWith(fetch(req).catch(() => caches.match('./index.html')));
+    event.respondWith(fetch(req).catch(async () => (await caches.match(req,{ignoreSearch:true})) || (new URL(req.url).pathname.startsWith('/taqwim') ? await caches.match('./taqwim/') : await caches.match('./index.html'))));
     return;
   }
   event.respondWith(caches.match(req).then(cached => cached || fetch(req)));
